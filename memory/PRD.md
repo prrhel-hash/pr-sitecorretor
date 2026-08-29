@@ -1,0 +1,44 @@
+# PRD — Plataforma Imobiliária Rogério Barcelos
+
+## Problem statement original
+Landing page / evolução da plataforma imobiliária de Rogério Barcelos (Corretor de Imóveis, CRECI 13.601, Campo Grande-MS, WhatsApp 67982132978). Primeiro passo: auditoria somente leitura + registro de Brand Brief técnico, sem novas telas ou funcionalidades. Regras de marca: paleta azul-marinho #071A2D, azul #0D304D, dourado #C9A44C, champagne #E5C875, branco #FFFFFF, cinza #F4F5F6; luxo contemporâneo/editorial premium; não redesenhar o monograma RB; não inventar conteúdo; não usar preto/laranja; scroll normal; mobile first.
+
+## Arquitetura
+- Frontend: React 19 + Tailwind + shadcn/ui (porta 3000)
+- Backend: FastAPI + Motor/MongoDB (porta 8001, prefixo /api)
+- Banco: MongoDB (MONGO_URL/DB_NAME via env)
+- Docs de marca/auditoria: /app/memory/BRAND_BRIEF.md, /app/memory/AUDIT.md
+
+## Personas
+- Visitante/interessado em imóveis em Campo Grande-MS (compra/venda)
+- Rogério Barcelos (corretor, futuro admin do painel)
+
+## Requisitos centrais (estáticos)
+- Identidade visual conforme Brand Brief (paleta, tipografia serifada+sans, dourado discreto)
+- Nome correto: Rogério Barcelos (B de bola); CRECI 13.601
+- Contato real: WhatsApp (67) 98213-2978
+- Nenhum conteúdo inventado; placeholders identificados
+- Mobile first, acessibilidade, performance, lazy loading, estados de loading/vazio/erro
+
+## Implementado
+- 2026-07: Auditoria somente leitura registrada em /app/memory/AUDIT.md (stack, rotas, componentes, banco, auth, storage, envs, integrações, riscos, assets faltantes)
+- 2026-07: Brand Brief técnico registrado em /app/memory/BRAND_BRIEF.md (identidade, paleta com tokens HSL, direção visual, regras invioláveis, dados de contato canônicos, assets pendentes)
+- Nenhuma tela, rota, modelo ou dado novo criado. Nenhuma dependência instalada.
+
+## Backlog priorizado
+### P0
+- Landing page pública: hero editorial, sobre o corretor, contato/WhatsApp, footer com CRECI
+- Aplicar tema de marca (tokens de cor no Tailwind/index.css, fontes Google)
+- Receber e integrar assets oficiais (monograma RB, foto do corretor)
+### P1
+- Vitrine de imóveis (lista + detalhe) com dados reais fornecidos pelo cliente
+- Captação de leads (formulário -> WhatsApp/e-mail)
+### P2
+- Área administrativa com auth (gestão de imóveis, leads, conteúdo de marca)
+- Object storage para imagens de imóveis
+- SEO/OG tags, analytics
+
+## Próximas tarefas
+1. Cliente envia monograma RB, foto profissional e fotos de imóveis
+2. Construir landing page conforme BRAND_BRIEF.md
+3. Aplicar tokens de marca no tema Tailwind
