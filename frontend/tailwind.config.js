@@ -7,12 +7,21 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        serif: ['Fraunces', 'Georgia', 'Cambria', 'serif'],
+        sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif']
+      },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)'
       },
       colors: {
+        navy: '#071A2D',
+        deepblue: '#0D304D',
+        gold: '#C9A44C',
+        champagne: '#E5C875',
+        mist: '#F4F5F6',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

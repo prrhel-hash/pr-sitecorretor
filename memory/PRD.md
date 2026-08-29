@@ -24,6 +24,7 @@ Landing page / evolução da plataforma imobiliária de Rogério Barcelos (Corre
 - 2026-07: Auditoria somente leitura registrada em /app/memory/AUDIT.md (stack, rotas, componentes, banco, auth, storage, envs, integrações, riscos, assets faltantes)
 - 2026-07: Brand Brief técnico registrado em /app/memory/BRAND_BRIEF.md (identidade, paleta com tokens HSL, direção visual, regras invioláveis, dados de contato canônicos, assets pendentes)
 - Nenhuma tela, rota, modelo ou dado novo criado. Nenhuma dependência instalada.
+- 2026-07: Landing page premium pública na rota `/` (hero editorial navy, posicionamento, categorias Comprar/Alugar/Investir, sobre com placeholders identificados, captação, CTA final, footer com CRECI e WhatsApp). Tema de marca aplicado (cores + Fraunces/Manrope). Rotas provisórias /imoveis, /encontrar-imovel, /agendar identificadas como próxima etapa. Componentes reutilizáveis em components/brand, components/layout, components/home. Sem novas dependências, sem banco, sem auth.
 
 ## Backlog priorizado
 ### P0
