@@ -37,7 +37,7 @@ export default function AdminLayout() {
   const renderSidebar = (suffix = "") => (
     <div className="flex h-full flex-col">
       <div className="border-b border-white/10 px-4 py-5">
-        <Wordmark />
+        <Wordmark variant="white" />
       </div>
       <nav aria-label="Navegação administrativa" className="flex-1 py-4">
         {NAV.map((item) => (
@@ -67,7 +67,7 @@ export default function AdminLayout() {
     <div className="min-h-screen bg-mist" data-testid="admin-layout">
       <aside className="fixed inset-y-0 left-0 hidden w-60 bg-navy lg:block">{renderSidebar()}</aside>
       <div className="sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-navy px-5 py-3 lg:hidden">
-        <Wordmark />
+        <Wordmark variant="white" size="sm" />
         <button
           type="button"
           data-testid="admin-mobile-menu-toggle"

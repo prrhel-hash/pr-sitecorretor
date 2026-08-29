@@ -54,11 +54,16 @@ Quando implementado, centralizar em configuração (ex.: coleção settings ou c
 - brand.whatsapp_display: "(67) 98213-2978"
 - brand.whatsapp_url: "https://wa.me/5567982132978"
 
-## 6. Assets pendentes do cliente (não gerar, apenas aguardar)
-- Monograma RB oficial (SVG + PNG, versões sobre fundo claro e escuro).
+## 6. Assets
+Recebidos do cliente (2026-07):
+- Logomarca oficial RB — versão dourada (PRINCIPAL): /app/frontend/public/assets/logo-gold.png (900px, otimizada)
+- Logomarca oficial RB — versão branca (SECUNDÁRIA): /app/frontend/public/assets/logo-white.png (900px, otimizada)
+- Favicon derivado do monograma oficial sobre navy: /app/frontend/public/assets/favicon-rb.png
+
+Ainda pendentes (não gerar, apenas aguardar):
 - Retrato profissional do corretor.
 - Fotos de imóveis e de Campo Grande-MS com direito de uso.
-- Favicon e imagem Open Graph.
+- Imagem Open Graph.
 - E-mail profissional, Instagram e endereço (se houver).
 
 ## 7. Aplicação futura prevista (fora do escopo deste registro)

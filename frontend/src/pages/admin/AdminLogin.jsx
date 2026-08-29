@@ -33,7 +33,7 @@ export default function AdminLogin() {
     <div className="flex min-h-screen items-center justify-center bg-navy px-5" data-testid="admin-login-page">
       <div className="w-full max-w-sm">
         <div className="mb-10 text-center">
-          <Wordmark showRole />
+          <Wordmark variant="white" size="md" />
         </div>
         <form
           onSubmit={onSubmit}

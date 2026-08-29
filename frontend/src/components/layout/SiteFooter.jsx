@@ -7,7 +7,7 @@ export const SiteFooter = () => (
   <footer id="contato" data-testid="site-footer" className="bg-navy text-white">
     <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-3">
       <div>
-        <Wordmark showRole />
+        <Wordmark size="lg" loading="lazy" />
         <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
           {BRAND.role} em {BRAND.city}-{BRAND.state}. Atendimento consultivo
           para compra, venda e investimento em imóveis.
