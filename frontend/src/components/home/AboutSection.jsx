@@ -1,4 +1,3 @@
-import { PhotoPlaceholder } from "../brand/PhotoPlaceholder";
 import { WhatsAppButton } from "../brand/WhatsAppButton";
 import { BRAND } from "../../constants/brand";
 
@@ -6,7 +5,19 @@ export const AboutSection = () => (
   <section id="sobre" data-testid="about-section" className="bg-mist">
     <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 sm:px-8 sm:py-32 md:grid-cols-5">
       <div className="md:col-span-2">
-        <PhotoPlaceholder className="shadow-[0_32px_64px_-32px_rgba(7,26,45,0.45)]" />
+        <div className="relative overflow-hidden bg-deepblue shadow-[0_32px_64px_-32px_rgba(7,26,45,0.45)]">
+          <img
+            src="/assets/rogerio-barcelos.jpg"
+            alt="Rogério Barcelos — Corretor de Imóveis, CRECI 13.601"
+            data-testid="about-photo"
+            loading="lazy"
+            decoding="async"
+            width="900"
+            height="1200"
+            className="aspect-[3/4] w-full object-cover"
+          />
+          <div className="pointer-events-none absolute inset-4 border border-champagne/25" aria-hidden="true" />
+        </div>
       </div>
       <div className="md:col-span-3">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">

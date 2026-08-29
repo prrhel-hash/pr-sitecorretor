@@ -59,9 +59,9 @@ Recebidos do cliente (2026-07):
 - Logomarca oficial RB — versão dourada (PRINCIPAL): /app/frontend/public/assets/logo-gold.png (900px, otimizada)
 - Logomarca oficial RB — versão branca (SECUNDÁRIA): /app/frontend/public/assets/logo-white.png (900px, otimizada)
 - Favicon derivado do monograma oficial sobre navy: /app/frontend/public/assets/favicon-rb.png
+- Retrato oficial do corretor: /app/frontend/public/assets/rogerio-barcelos.jpg (900x1200, 3:4, otimizada)
 
 Ainda pendentes (não gerar, apenas aguardar):
-- Retrato profissional do corretor.
 - Fotos de imóveis e de Campo Grande-MS com direito de uso.
 - Imagem Open Graph.
 - E-mail profissional, Instagram e endereço (se houver).

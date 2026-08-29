@@ -41,6 +41,6 @@ Landing page / evolução da plataforma imobiliária de Rogério Barcelos (Corre
 - SEO/OG tags, analytics
 
 ## Próximas tarefas
-1. Monograma RB recebido (dourada principal + branca secundária, integradas ao site, admin e favicon); cliente ainda envia foto profissional e fotos de imóveis
+1. Monograma RB e foto oficial do corretor recebidos e integrados; cliente ainda envia fotos de imóveis
 2. Construir landing page conforme BRAND_BRIEF.md
 3. Aplicar tokens de marca no tema Tailwind
