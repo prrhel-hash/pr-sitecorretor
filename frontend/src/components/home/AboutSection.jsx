@@ -16,11 +16,11 @@ export const AboutSection = () => (
             height="1200"
             className="aspect-[3/4] w-full object-cover"
           />
-          <div className="pointer-events-none absolute inset-4 border border-champagne/25" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-4 border border-accentsoft/25" aria-hidden="true" />
         </div>
       </div>
       <div className="md:col-span-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">
           Sobre
         </p>
         <h2 className="mt-4 font-serif text-3xl text-navy sm:text-4xl">

@@ -1,7 +1,7 @@
 export const Positioning = () => (
   <section data-testid="positioning-section" className="bg-white">
     <div className="mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 sm:py-32">
-      <span className="mx-auto block h-px w-16 bg-gold" aria-hidden="true" />
+      <span className="mx-auto block h-px w-16 bg-accent" aria-hidden="true" />
       <h2 className="mt-10 font-serif text-3xl leading-snug text-navy sm:text-4xl lg:text-5xl">
         Mais do que encontrar imóveis.
         <br />

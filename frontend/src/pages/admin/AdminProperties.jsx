@@ -55,7 +55,7 @@ export default function AdminProperties() {
                   <td className="px-5 py-4 text-navy/65">{item.city || "—"}</td>
                   <td className="px-5 py-4 text-navy/65">{STATUS_LABELS[item.status] || item.status}</td>
                   <td className="px-5 py-4">
-                    <span className={`px-2 py-1 text-xs font-semibold uppercase tracking-wider ${item.published ? "bg-gold/15 text-deepblue" : "bg-navy/5 text-navy/50"}`}>
+                    <span className={`px-2 py-1 text-xs font-semibold uppercase tracking-wider ${item.published ? "bg-accent/15 text-deepblue" : "bg-navy/5 text-navy/50"}`}>
                       {item.published ? "Sim" : "Não"}
                     </span>
                   </td>

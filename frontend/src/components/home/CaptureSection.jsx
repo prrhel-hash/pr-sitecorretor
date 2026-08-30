@@ -10,7 +10,7 @@ export const CaptureSection = () => (
       <Link
         to="/encontrar-imovel"
         data-testid="capture-encontrar-imovel-button"
-        className="inline-flex items-center gap-2.5 bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy transition-colors duration-300 hover:bg-champagne"
+        className="inline-flex items-center gap-2.5 bg-accent px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy transition-colors duration-300 hover:bg-accentsoft"
       >
         <span>Encontrar meu imóvel</span>
         <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />

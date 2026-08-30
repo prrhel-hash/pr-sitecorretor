@@ -9,23 +9,20 @@ Registro técnico de marca para a evolução da plataforma imobiliária. Documen
 - Telefone / WhatsApp: +55 67 98213-2978 (formato de link: https://wa.me/5567982132978).
 - Idioma: pt-BR.
 
-## 2. Paleta oficial
-| Token sugerido | Cor | Hex | Uso |
+## 2. Paleta oficial (ATUALIZADA 2026-07 — nova logomarca)
+A nova logomarca é a fonte principal da identidade. Cores observadas nos assets oficiais (validação final dos códigos exatos será feita pelo proprietário da marca):
+| Token | Cor | Hex | Uso |
 |---|---|---|---|
-| navy | Azul-marinho | #071A2D | Fundos principais, header, hero, footer |
-| blue | Azul secundário | #0D304D | Fundos secundários, cards escuros, gradientes discretos com navy |
-| gold | Dourado | #C9A44C | CTAs, detalhes, ícones de destaque, linhas/divisores discretos |
-| champagne | Dourado claro | #E5C875 | Hover de CTAs, destaques suaves sobre fundo escuro |
+| navy | Azul-marinho | #081422 | Fundos principais, header, hero, footer (casa com o fundo da logo) |
+| blue | Azul secundário | #0D304D | Fundos secundários, cards escuros |
+| accent | Laranja da marca | #FF8E00 | CTAs e detalhes (nunca como fundo dominante) |
+| accentsoft | Laranja claro | #FFB36B | Hover de CTAs, detalhes suaves sobre fundo escuro |
 | white | Branco | #FFFFFF | Texto sobre navy, fundos claros |
-| gray-light | Cinza claro | #F4F5F6 | Fundos de seções alternadas, superfícies neutras |
+| gray-light | Cinza claro | #F4F5F6 | Fundos de seções alternadas |
 
-Conversão HSL para tokens Tailwind (index.css / tailwind.config.js) quando o tema for aplicado:
-- navy #071A2D -> hsl(210 73% 10%)
-- blue #0D304D -> hsl(206 71% 18%)
-- gold #C9A44C -> hsl(40 53% 54%)
-- champagne #E5C875 -> hsl(44 66% 65%)
-- white #FFFFFF -> hsl(0 0% 100%)
-- gray-light #F4F5F6 -> hsl(210 8% 96%)
+A identidade dourada anterior (#C9A44C / #E5C875) foi DESCONTINUADA: não usar dourado antigo em botões, linhas, títulos ou ornamentos.
+
+Tokens centralizados em: frontend/tailwind.config.js (colors) e frontend/src/index.css (variáveis --brand-*).
 
 ## 3. Direção visual
 - Estilo: luxo contemporâneo, editorial premium, moderno, confiável, consultivo e acessível.
@@ -55,11 +52,14 @@ Quando implementado, centralizar em configuração (ex.: coleção settings ou c
 - brand.whatsapp_url: "https://wa.me/5567982132978"
 
 ## 6. Assets
-Recebidos do cliente (2026-07):
-- Logomarca oficial RB — versão dourada (PRINCIPAL): /app/frontend/public/assets/logo-gold.png (900px, otimizada)
-- Logomarca oficial RB — versão branca (SECUNDÁRIA): /app/frontend/public/assets/logo-white.png (900px, otimizada)
-- Favicon derivado do monograma oficial sobre navy: /app/frontend/public/assets/favicon-rb.png
-- Retrato oficial do corretor: /app/frontend/public/assets/rogerio-barcelos.jpg (900x1200, 3:4, otimizada)
+Identidade ATUALIZADA (2026-07) — nova logomarca oficial:
+- Logo horizontal (PRINCIPAL — header desktop/mobile, footer, área admin): /app/frontend/public/assets/logo-horizontal.jpg
+- Logo 1:1 (reforço editorial no Hero, junto à foto do topo): /app/frontend/public/assets/logo-quadrada.jpg
+- Ícone da marca (espaços pequenos — favicon): /app/frontend/public/assets/icone-rb.png
+- Foto oficial do topo (EXCLUSIVA do Hero): /app/frontend/public/assets/hero-rogerio.jpg
+- Foto anterior (EXCLUSIVA da seção Sobre Rogério): /app/frontend/public/assets/rogerio-barcelos.jpg
+
+Regras: não redesenhar, recolorir, deformar ou recortar partes da marca; não misturar nem trocar as duas fotos; a logo 1:1 não substitui a horizontal no header; o ícone só em espaços pequenos.
 
 Ainda pendentes (não gerar, apenas aguardar):
 - Fotos de imóveis e de Campo Grande-MS com direito de uso.

@@ -14,7 +14,7 @@ export const SiteFooter = () => (
         </p>
       </div>
       <div>
-        <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+        <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
           Contato
         </h3>
         <ul className="mt-5 space-y-3 text-sm text-white/75">
@@ -24,7 +24,7 @@ export const SiteFooter = () => (
               href={whatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 transition-colors duration-300 hover:text-champagne"
+              className="inline-flex items-center gap-2 transition-colors duration-300 hover:text-accentsoft"
             >
               <MessageCircle size={15} strokeWidth={1.75} aria-hidden="true" />
               WhatsApp {BRAND.whatsappDisplay}
@@ -32,7 +32,7 @@ export const SiteFooter = () => (
           </li>
           {BRAND.email && (
             <li>
-              <a href={`mailto:${BRAND.email}`} data-testid="footer-email-link" className="inline-flex items-center gap-2 hover:text-champagne">
+              <a href={`mailto:${BRAND.email}`} data-testid="footer-email-link" className="inline-flex items-center gap-2 hover:text-accentsoft">
                 <Mail size={15} strokeWidth={1.75} aria-hidden="true" />
                 {BRAND.email}
               </a>
@@ -40,7 +40,7 @@ export const SiteFooter = () => (
           )}
           {BRAND.instagram && (
             <li>
-              <a href={BRAND.instagram} target="_blank" rel="noopener noreferrer" data-testid="footer-instagram-link" className="inline-flex items-center gap-2 hover:text-champagne">
+              <a href={BRAND.instagram} target="_blank" rel="noopener noreferrer" data-testid="footer-instagram-link" className="inline-flex items-center gap-2 hover:text-accentsoft">
                 <Instagram size={15} strokeWidth={1.75} aria-hidden="true" />
                 Instagram
               </a>
@@ -52,13 +52,13 @@ export const SiteFooter = () => (
         </ul>
       </div>
       <div>
-        <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+        <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
           Navegação
         </h3>
         <ul className="mt-5 space-y-3 text-sm text-white/75">
-          <li><Link to="/" data-testid="footer-nav-inicio" className="transition-colors duration-300 hover:text-champagne">Início</Link></li>
-          <li><Link to="/imoveis" data-testid="footer-nav-imoveis" className="transition-colors duration-300 hover:text-champagne">Imóveis</Link></li>
-          <li><Link to="/#sobre" data-testid="footer-nav-sobre" className="transition-colors duration-300 hover:text-champagne">Sobre</Link></li>
+          <li><Link to="/" data-testid="footer-nav-inicio" className="transition-colors duration-300 hover:text-accentsoft">Início</Link></li>
+          <li><Link to="/imoveis" data-testid="footer-nav-imoveis" className="transition-colors duration-300 hover:text-accentsoft">Imóveis</Link></li>
+          <li><Link to="/#sobre" data-testid="footer-nav-sobre" className="transition-colors duration-300 hover:text-accentsoft">Sobre</Link></li>
         </ul>
       </div>
     </div>

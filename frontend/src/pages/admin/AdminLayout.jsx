@@ -12,7 +12,7 @@ const NAV = [
 
 const linkClass = ({ isActive }) =>
   `flex items-center gap-3 px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-300 ${
-    isActive ? "bg-white/5 text-gold" : "text-white/65 hover:text-champagne"
+    isActive ? "bg-white/5 text-accent" : "text-white/65 hover:text-accentsoft"
   }`;
 
 export default function AdminLayout() {
@@ -23,7 +23,7 @@ export default function AdminLayout() {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-navy" data-testid="admin-loading">
-        <span className="text-xs uppercase tracking-[0.25em] text-champagne/70">Carregando...</span>
+        <span className="text-xs uppercase tracking-[0.25em] text-accentsoft/70">Carregando...</span>
       </div>
     );
   }
@@ -37,7 +37,7 @@ export default function AdminLayout() {
   const renderSidebar = (suffix = "") => (
     <div className="flex h-full flex-col">
       <div className="border-b border-white/10 px-4 py-5">
-        <Wordmark variant="white" />
+        <Wordmark />
       </div>
       <nav aria-label="Navegação administrativa" className="flex-1 py-4">
         {NAV.map((item) => (
@@ -48,14 +48,14 @@ export default function AdminLayout() {
         ))}
       </nav>
       <div className="border-t border-white/10 p-4">
-        <Link to="/" data-testid={`admin-view-site-link${suffix}`} className="mb-2 flex items-center gap-3 px-4 py-2 text-xs uppercase tracking-[0.16em] text-white/50 transition-colors duration-300 hover:text-champagne">
+        <Link to="/" data-testid={`admin-view-site-link${suffix}`} className="mb-2 flex items-center gap-3 px-4 py-2 text-xs uppercase tracking-[0.16em] text-white/50 transition-colors duration-300 hover:text-accentsoft">
           <ExternalLink size={14} aria-hidden="true" /> Ver site
         </Link>
         <button
           type="button"
           onClick={onLogout}
           data-testid={`admin-logout-button${suffix}`}
-          className="flex w-full items-center gap-3 px-4 py-2 text-left text-xs font-semibold uppercase tracking-[0.16em] text-white/65 transition-colors duration-300 hover:text-gold"
+          className="flex w-full items-center gap-3 px-4 py-2 text-left text-xs font-semibold uppercase tracking-[0.16em] text-white/65 transition-colors duration-300 hover:text-accent"
         >
           <LogOut size={14} aria-hidden="true" /> Sair
         </button>
@@ -67,7 +67,7 @@ export default function AdminLayout() {
     <div className="min-h-screen bg-mist" data-testid="admin-layout">
       <aside className="fixed inset-y-0 left-0 hidden w-60 bg-navy lg:block">{renderSidebar()}</aside>
       <div className="sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-navy px-5 py-3 lg:hidden">
-        <Wordmark variant="white" size="sm" />
+        <Wordmark size="sm" />
         <button
           type="button"
           data-testid="admin-mobile-menu-toggle"

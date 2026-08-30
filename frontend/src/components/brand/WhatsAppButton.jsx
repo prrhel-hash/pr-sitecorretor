@@ -2,16 +2,16 @@ import { MessageCircle } from "lucide-react";
 import { whatsappUrl } from "../../constants/brand";
 
 const VARIANTS = {
-  gold: "bg-gold text-navy hover:bg-champagne",
+  accent: "bg-accent text-navy hover:bg-accentsoft",
   outline:
-    "border border-champagne/60 text-champagne hover:bg-champagne/10 hover:border-champagne",
+    "border border-accentsoft/60 text-accentsoft hover:bg-accentsoft/10 hover:border-accentsoft",
   navy: "bg-navy text-white hover:bg-deepblue",
 };
 
 export const WhatsAppButton = ({
   label = "Falar com Rogério",
   message,
-  variant = "gold",
+  variant = "accent",
   testId = "whatsapp-cta",
   className = "",
 }) => (

@@ -25,7 +25,7 @@ const CATEGORIES = [
 export const Categories = () => (
   <section data-testid="categories-section" className="bg-white">
     <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
+      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">
         O que você procura
       </p>
       <div className="mt-10">
@@ -46,7 +46,7 @@ export const Categories = () => (
               size={26}
               strokeWidth={1.5}
               aria-hidden="true"
-              className="shrink-0 text-gold transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+              className="shrink-0 text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
             />
           </Link>
         ))}

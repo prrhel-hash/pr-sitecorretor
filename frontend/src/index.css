@@ -3,10 +3,10 @@
 @tailwind utilities;
 
 :root {
-    --brand-navy: #071A2D;
+    --brand-navy: #081422;
     --brand-blue: #0D304D;
-    --brand-gold: #C9A44C;
-    --brand-champagne: #E5C875;
+    --brand-accent: #FF8E00;
+    --brand-accentsoft: #FFB36B;
     --brand-mist: #F4F5F6;
 }
 
@@ -23,7 +23,7 @@ body {
 }
 
 ::selection {
-    background: var(--brand-gold);
+    background: var(--brand-accent);
     color: var(--brand-navy);
 }
 

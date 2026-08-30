@@ -67,7 +67,7 @@ export default function AdminSettings() {
                   rows={3}
                   value={form[field.key] || ""}
                   onChange={(e) => onChange(field.key, e.target.value)}
-                  className="mt-2 w-full border border-navy/15 px-4 py-3 text-sm text-navy outline-none transition-colors duration-300 focus:border-gold"
+                  className="mt-2 w-full border border-navy/15 px-4 py-3 text-sm text-navy outline-none transition-colors duration-300 focus:border-accent"
                 />
               ) : (
                 <input
@@ -76,7 +76,7 @@ export default function AdminSettings() {
                   type="text"
                   value={form[field.key] || ""}
                   onChange={(e) => onChange(field.key, e.target.value)}
-                  className="mt-2 w-full border border-navy/15 px-4 py-3 text-sm text-navy outline-none transition-colors duration-300 focus:border-gold"
+                  className="mt-2 w-full border border-navy/15 px-4 py-3 text-sm text-navy outline-none transition-colors duration-300 focus:border-accent"
                 />
               )}
               {field.helper && <p className="mt-1.5 text-xs text-navy/45">{field.helper}</p>}

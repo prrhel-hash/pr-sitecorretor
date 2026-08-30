@@ -11,9 +11,9 @@ export const PhotoPlaceholder = ({ className = "" }) => (
     className={`relative flex aspect-[3/4] items-center justify-center overflow-hidden bg-deepblue ${className}`}
   >
     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(201,164,76,0.14),transparent_60%)]" />
-    <div className="absolute inset-4 border border-champagne/15" />
+    <div className="absolute inset-4 border border-accentsoft/15" />
     {isDev && (
-      <span className="relative px-6 text-center text-[10px] font-semibold uppercase tracking-[0.25em] text-champagne/60">
+      <span className="relative px-6 text-center text-[10px] font-semibold uppercase tracking-[0.25em] text-accentsoft/60">
         [Foto oficial — aguardando asset]
       </span>
     )}

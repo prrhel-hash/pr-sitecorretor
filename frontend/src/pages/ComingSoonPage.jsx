@@ -9,7 +9,7 @@ export default function ComingSoonPage({ title, note }) {
     >
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(201,164,76,0.12),transparent_55%)]" aria-hidden="true" />
       <div className="relative mx-auto max-w-3xl px-5 py-28 text-center sm:px-8 sm:py-36">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">
           Próxima etapa
         </p>
         <h1 className="mt-5 font-serif text-3xl sm:text-5xl" data-testid="coming-soon-title">
@@ -23,7 +23,7 @@ export default function ComingSoonPage({ title, note }) {
           <Link
             to="/"
             data-testid="coming-soon-home-link"
-            className="inline-flex items-center justify-center border border-champagne/60 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-champagne transition-colors duration-300 hover:border-champagne hover:bg-champagne/10"
+            className="inline-flex items-center justify-center border border-accentsoft/60 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-accentsoft transition-colors duration-300 hover:border-accentsoft hover:bg-accentsoft/10"
           >
             Voltar ao início
           </Link>

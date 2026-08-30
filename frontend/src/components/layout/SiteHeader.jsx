@@ -28,7 +28,7 @@ export const SiteHeader = () => {
               key={item.to}
               to={item.to}
               data-testid={item.testId}
-              className="text-xs font-semibold uppercase tracking-[0.2em] text-white/75 transition-colors duration-300 hover:text-champagne"
+              className="text-xs font-semibold uppercase tracking-[0.2em] text-white/75 transition-colors duration-300 hover:text-accentsoft"
             >
               {item.label}
             </Link>
@@ -60,7 +60,7 @@ export const SiteHeader = () => {
               to={item.to}
               data-testid={`mobile-${item.testId}`}
               onClick={() => setOpen(false)}
-              className="block border-b border-white/5 py-4 text-sm font-semibold uppercase tracking-[0.2em] text-white/85 transition-colors duration-300 hover:text-champagne"
+              className="block border-b border-white/5 py-4 text-sm font-semibold uppercase tracking-[0.2em] text-white/85 transition-colors duration-300 hover:text-accentsoft"
             >
               {item.label}
             </Link>

@@ -33,7 +33,7 @@ export default function AdminLogin() {
     <div className="flex min-h-screen items-center justify-center bg-navy px-5" data-testid="admin-login-page">
       <div className="w-full max-w-sm">
         <div className="mb-10 text-center">
-          <Wordmark variant="white" size="md" />
+          <Wordmark size="md" />
         </div>
         <form
           onSubmit={onSubmit}
@@ -41,7 +41,7 @@ export default function AdminLogin() {
           data-testid="admin-login-form"
         >
           <h1 className="flex items-center gap-2 font-serif text-xl text-white">
-            <Lock size={16} strokeWidth={1.75} className="text-gold" aria-hidden="true" />
+            <Lock size={16} strokeWidth={1.75} className="text-accent" aria-hidden="true" />
             Área administrativa
           </h1>
           <label className="mt-6 block text-xs font-semibold uppercase tracking-[0.18em] text-white/60" htmlFor="admin-email">
@@ -55,7 +55,7 @@ export default function AdminLogin() {
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-2 w-full border border-white/15 bg-navy px-4 py-3 text-sm text-white outline-none transition-colors duration-300 focus:border-gold"
+            className="mt-2 w-full border border-white/15 bg-navy px-4 py-3 text-sm text-white outline-none transition-colors duration-300 focus:border-accent"
           />
           <label className="mt-5 block text-xs font-semibold uppercase tracking-[0.18em] text-white/60" htmlFor="admin-password">
             Senha
@@ -68,10 +68,10 @@ export default function AdminLogin() {
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-2 w-full border border-white/15 bg-navy px-4 py-3 text-sm text-white outline-none transition-colors duration-300 focus:border-gold"
+            className="mt-2 w-full border border-white/15 bg-navy px-4 py-3 text-sm text-white outline-none transition-colors duration-300 focus:border-accent"
           />
           {error && (
-            <p data-testid="admin-login-error" role="alert" className="mt-4 border border-gold/30 bg-gold/10 px-4 py-3 text-xs text-champagne">
+            <p data-testid="admin-login-error" role="alert" className="mt-4 border border-accent/30 bg-accent/10 px-4 py-3 text-xs text-accentsoft">
               {error}
             </p>
           )}
@@ -79,7 +79,7 @@ export default function AdminLogin() {
             type="submit"
             data-testid="admin-login-submit"
             disabled={submitting}
-            className="mt-7 w-full bg-gold px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy transition-colors duration-300 hover:bg-champagne disabled:opacity-60"
+            className="mt-7 w-full bg-accent px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy transition-colors duration-300 hover:bg-accentsoft disabled:opacity-60"
           >
             {submitting ? "Entrando..." : "Entrar"}
           </button>
@@ -87,7 +87,7 @@ export default function AdminLogin() {
         <Link
           to="/"
           data-testid="admin-login-back-link"
-          className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-white/50 transition-colors duration-300 hover:text-champagne"
+          className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-white/50 transition-colors duration-300 hover:text-accentsoft"
         >
           <ArrowLeft size={14} aria-hidden="true" /> Voltar ao site
         </Link>

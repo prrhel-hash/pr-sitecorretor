@@ -47,7 +47,7 @@ export default function AdminDashboard() {
             ))}
           </div>
           <div className="mt-8 border border-navy/10 bg-white p-6">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Por status</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Por status</h2>
             <ul className="mt-4 space-y-2">
               {Object.entries(stats.propertiesByStatus).map(([status, count]) => (
                 <li key={status} className="flex items-center justify-between border-b border-navy/5 pb-2 text-sm last:border-0" data-testid={`stat-status-${status}`}>
@@ -62,7 +62,7 @@ export default function AdminDashboard() {
               <p className="font-serif text-lg text-navy">Nenhum imóvel cadastrado ainda.</p>
               <p className="mx-auto mt-2 max-w-md text-sm text-navy/55">
                 O cadastro completo de imóveis será a próxima etapa. Enquanto isso, revise as{" "}
-                <Link to="/admin/configuracoes" className="text-deepblue underline underline-offset-4 hover:text-gold">configurações do site</Link>.
+                <Link to="/admin/configuracoes" className="text-deepblue underline underline-offset-4 hover:text-accent">configurações do site</Link>.
               </p>
             </div>
           )}
