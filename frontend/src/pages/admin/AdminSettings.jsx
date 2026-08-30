@@ -14,6 +14,7 @@ const FIELDS = [
   { key: "timezone", label: "Timezone" },
   { key: "seoTitle", label: "Título SEO global" },
   { key: "seoDescription", label: "Descrição SEO global", textarea: true },
+  { key: "videoMaxSizeMb", label: "Tamanho máximo de vídeo (MB)", helper: "Limite aplicado ao upload de vídeo dos imóveis. Padrão: 100 MB." },
   { key: "bio", label: "Biografia (opcional)", textarea: true },
 ];
 
@@ -87,6 +88,21 @@ export default function AdminSettings() {
               {status}
             </p>
           )}
+          <label className="mb-6 flex items-start gap-3 border border-navy/10 bg-mist/60 px-4 py-4 text-sm text-navy/80">
+            <input
+              type="checkbox"
+              data-testid="settings-require-video"
+              checked={Boolean(form.requireVideoToPublish)}
+              onChange={(e) => onChange("requireVideoToPublish", e.target.checked)}
+              className="mt-0.5 h-4 w-4 accent-[#FF8E00]"
+            />
+            <span>
+              <strong className="block text-xs font-semibold uppercase tracking-[0.14em] text-navy/70">Exigir vídeo para publicar</strong>
+              <span className="mt-1 block text-xs text-navy/55">
+                Quando ativo, o anúncio só pode ser publicado com um vídeo (arquivo enviado ou link externo).
+              </span>
+            </span>
+          </label>
           <button
             type="submit"
             data-testid="settings-save-button"

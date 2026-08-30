@@ -180,7 +180,8 @@ async def get_public_property(slug: str):
         raise HTTPException(status_code=404, detail="Imóvel não encontrado.")
     prop["media"] = (
         await db.property_media.find(
-            {"propertyId": prop["id"], **ACTIVE_MEDIA}, {"_id": 0, "propertyId": 0}
+            {"propertyId": prop["id"], "is_deleted": {"$ne": True}, "type": {"$in": ["image", "video"]}},
+            {"_id": 0, "propertyId": 0},
         )
         .sort("order", 1)
         .to_list(100)

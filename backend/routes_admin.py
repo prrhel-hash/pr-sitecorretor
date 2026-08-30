@@ -2,13 +2,13 @@ import io
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form
-from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 
 from database import db
 from models import (
     ALLOWED_IMAGE_EXTENSIONS,
-    ALLOWED_IMAGE_MIME,
+    ALLOWED_VIDEO_EXTENSIONS,
+    DEFAULT_VIDEO_MAX_MB,
     MAX_MEDIA_BYTES,
     MediaOrderPayload,
     MediaUpdatePayload,
@@ -43,15 +43,30 @@ DEFAULT_SETTINGS = {
     "seoTitle": "Rogério Barcelos — Corretor de Imóveis | Campo Grande-MS",
     "seoDescription": "Atendimento personalizado para quem busca comprar, vender ou investir em imóveis em Campo Grande-MS.",
     "requireVideoToPublish": False,
+    "videoMaxSizeMb": DEFAULT_VIDEO_MAX_MB,
 }
 
-ACTIVE_MEDIA = {"type": "image", "is_deleted": {"$ne": True}}
+IMAGE_MEDIA = {"type": "image", "is_deleted": {"$ne": True}}
+VIDEO_MEDIA = {"type": "video", "is_deleted": {"$ne": True}}
+ALL_ACTIVE_MEDIA = {"is_deleted": {"$ne": True}}
+
+IMAGE_FORMATS = {
+    "JPEG": ("jpg", "image/jpeg"),
+    "PNG": ("png", "image/png"),
+    "WEBP": ("webp", "image/webp"),
+}
+
+VIDEO_MIME_BY_EXT = {"mp4": "video/mp4", "webm": "video/webm", "mov": "video/quicktime"}
 
 
 async def seed_settings() -> None:
     await db.site_settings.update_one(
         {"id": SETTINGS_ID}, {"$setOnInsert": DEFAULT_SETTINGS}, upsert=True
     )
+
+
+async def get_settings_doc() -> dict:
+    return await db.site_settings.find_one({"id": SETTINGS_ID}) or DEFAULT_SETTINGS
 
 
 def clean(doc: dict) -> dict:
@@ -72,18 +87,30 @@ async def unique_slug(base: str, exclude_id: str = None) -> str:
         counter += 1
 
 
-async def active_media(property_id: str) -> list:
+async def active_images(property_id: str) -> list:
     return (
         await db.property_media.find(
-            {"propertyId": property_id, **ACTIVE_MEDIA}, {"_id": 0}
+            {"propertyId": property_id, **IMAGE_MEDIA}, {"_id": 0}
         )
         .sort("order", 1)
         .to_list(200)
     )
 
 
+def sniff_video_ext(data: bytes) -> str | None:
+    """Identifica o container real do vídeo pelos magic bytes."""
+    if len(data) > 16 and data[4:8] == b"ftyp":
+        brand = data[8:12]
+        if brand == b"qt  ":
+            return "mov"
+        return "mp4"
+    if data[:4] == b"\x1a\x45\xdf\xa3":
+        return "webm"
+    return None
+
+
 async def assert_publishable(data: dict) -> None:
-    settings = await db.site_settings.find_one({"id": SETTINGS_ID}) or DEFAULT_SETTINGS
+    settings = await get_settings_doc()
     missing = [
         field
         for field in ("title", "slug", "purpose", "propertyType", "city", "description")
@@ -93,11 +120,17 @@ async def assert_publishable(data: dict) -> None:
         missing.append("preço ou 'Preço sob consulta'")
     if not data.get("neighborhood") and not data.get("locationSummary"):
         missing.append("bairro ou localização resumida")
-    media = await active_media(data["id"])
-    if not media:
+    images = await db.property_media.count_documents(
+        {"propertyId": data["id"], **IMAGE_MEDIA}
+    )
+    if images == 0:
         missing.append("foto principal")
-    if settings.get("requireVideoToPublish") and not data.get("videoUrl"):
-        missing.append("vídeo")
+    if settings.get("requireVideoToPublish"):
+        videos = await db.property_media.count_documents(
+            {"propertyId": data["id"], **VIDEO_MEDIA}
+        )
+        if not data.get("videoUrl") and videos == 0:
+            missing.append("vídeo (upload ou link externo)")
     if missing:
         raise HTTPException(
             status_code=422,
@@ -116,14 +149,13 @@ async def dashboard():
             status: await properties.count_documents({"status": status})
             for status in ("disponivel", "reservado", "vendido", "alugado", "oculto")
         },
-        "mediaTotal": await db.property_media.count_documents(ACTIVE_MEDIA),
+        "mediaTotal": await db.property_media.count_documents(ALL_ACTIVE_MEDIA),
     }
 
 
 @router.get("/settings")
 async def get_settings():
-    settings = await db.site_settings.find_one({"id": SETTINGS_ID}, {"_id": 0})
-    return settings or DEFAULT_SETTINGS
+    return clean(dict(await get_settings_doc()))
 
 
 @router.put("/settings")
@@ -132,7 +164,7 @@ async def update_settings(payload: SiteSettingsUpdate):
     if not updates:
         raise HTTPException(status_code=400, detail="Nenhum campo para atualizar.")
     await db.site_settings.update_one({"id": SETTINGS_ID}, {"$set": updates}, upsert=True)
-    return await db.site_settings.find_one({"id": SETTINGS_ID}, {"_id": 0})
+    return clean(dict(await get_settings_doc()))
 
 
 @router.get("/properties")
@@ -153,7 +185,7 @@ async def list_properties(q: str = None, status: str = None, purpose: str = None
     items = await db.properties.find(query, {"_id": 0}).sort("createdAt", -1).to_list(500)
     if items:
         media = await db.property_media.find(
-            {"propertyId": {"$in": [i["id"] for i in items]}, **ACTIVE_MEDIA},
+            {"propertyId": {"$in": [i["id"] for i in items]}, **IMAGE_MEDIA},
             {"_id": 0},
         ).to_list(1000)
         covers = {}
@@ -186,7 +218,13 @@ async def get_property(property_id: str):
     prop = await db.properties.find_one({"id": property_id}, {"_id": 0})
     if not prop:
         raise HTTPException(status_code=404, detail="Imóvel não encontrado.")
-    prop["media"] = await active_media(property_id)
+    prop["media"] = (
+        await db.property_media.find(
+            {"propertyId": property_id, **ALL_ACTIVE_MEDIA}, {"_id": 0}
+        )
+        .sort("order", 1)
+        .to_list(200)
+    )
     return prop
 
 
@@ -239,27 +277,29 @@ async def upload_media(
     filename = file.filename or ""
     ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
     if ext not in ALLOWED_IMAGE_EXTENSIONS:
-        raise HTTPException(status_code=422, detail="Extensão não permitida. Use JPG, PNG ou WebP.")
-    content_type = file.content_type or ""
-    if content_type not in ALLOWED_IMAGE_MIME:
-        raise HTTPException(status_code=422, detail="Tipo de arquivo não permitido. Apenas imagens.")
+        raise HTTPException(status_code=422, detail="Formato não permitido. Use JPG, JPEG, PNG ou WebP.")
     data = await file.read()
     if not data:
         raise HTTPException(status_code=422, detail="Arquivo vazio.")
     if len(data) > MAX_MEDIA_BYTES:
-        raise HTTPException(status_code=413, detail="Arquivo excede o limite de 10 MB.")
+        raise HTTPException(status_code=413, detail="O arquivo excede o limite de 10 MB.")
     from PIL import Image
 
     try:
-        Image.open(io.BytesIO(data)).verify()
+        probe = Image.open(io.BytesIO(data))
+        probe.verify()
+        real_format = Image.open(io.BytesIO(data)).format
     except Exception:
-        raise HTTPException(status_code=422, detail="O arquivo não é uma imagem válida.")
-    path = f"{APP_NAME}/properties/{property_id}/{uuid.uuid4()}.{ext}"
+        raise HTTPException(status_code=422, detail="Este arquivo não parece ser uma imagem válida.")
+    if real_format not in IMAGE_FORMATS:
+        raise HTTPException(status_code=422, detail="Formato de imagem não suportado. Use JPG, JPEG, PNG ou WebP.")
+    real_ext, real_mime = IMAGE_FORMATS[real_format]
+    path = f"{APP_NAME}/properties/{property_id}/{uuid.uuid4()}.{real_ext}"
     try:
-        result = await run_in_threadpool(put_object, path, data, content_type)
+        result = await run_in_threadpool(put_object, path, data, real_mime)
     except Exception:
         raise HTTPException(status_code=502, detail="Falha no armazenamento. Tente novamente.")
-    order = await db.property_media.count_documents({"propertyId": property_id, **ACTIVE_MEDIA})
+    order = await db.property_media.count_documents({"propertyId": property_id, **IMAGE_MEDIA})
     doc = {
         "id": new_id(),
         "propertyId": property_id,
@@ -267,10 +307,63 @@ async def upload_media(
         "url": f"/api/media/{result['path']}",
         "storage_path": result["path"],
         "originalFilename": filename,
-        "contentType": content_type,
+        "contentType": real_mime,
         "sizeBytes": result.get("size", len(data)),
         "altText": altText[:200],
         "order": order,
+        "is_deleted": False,
+        "createdAt": now_iso(),
+    }
+    await db.property_media.insert_one(doc)
+    return clean(doc)
+
+
+@router.post("/properties/{property_id}/media/upload-video", status_code=201)
+async def upload_video(property_id: str, file: UploadFile = File(...)):
+    if not await db.properties.find_one({"id": property_id}):
+        raise HTTPException(status_code=404, detail="Imóvel não encontrado.")
+    existing = await db.property_media.count_documents({"propertyId": property_id, **VIDEO_MEDIA})
+    if existing > 0:
+        raise HTTPException(status_code=409, detail="Já existe um vídeo enviado. Remova o atual antes de enviar outro.")
+    filename = file.filename or ""
+    ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+    if ext not in ALLOWED_VIDEO_EXTENSIONS:
+        raise HTTPException(status_code=422, detail="Formato não permitido. Use MP4, WebM ou MOV.")
+    settings = await get_settings_doc()
+    max_bytes = int(settings.get("videoMaxSizeMb") or DEFAULT_VIDEO_MAX_MB) * 1024 * 1024
+    data = await file.read()
+    if not data:
+        raise HTTPException(status_code=422, detail="Arquivo vazio.")
+    if len(data) > max_bytes:
+        raise HTTPException(
+            status_code=413,
+            detail=f"O vídeo excede o limite de {settings.get('videoMaxSizeMb') or DEFAULT_VIDEO_MAX_MB} MB.",
+        )
+    real_ext = sniff_video_ext(data)
+    if real_ext is None:
+        raise HTTPException(status_code=422, detail="Este arquivo não parece ser um vídeo válido (MP4, WebM ou MOV).")
+    if ext == "webm" and real_ext != "webm":
+        raise HTTPException(status_code=422, detail="A extensão .webm não corresponde ao conteúdo do arquivo.")
+    if ext == "mov" and real_ext not in {"mov", "mp4"}:
+        raise HTTPException(status_code=422, detail="A extensão .mov não corresponde ao conteúdo do arquivo.")
+    path = f"{APP_NAME}/properties/{property_id}/videos/{uuid.uuid4()}.{ext}"
+    try:
+        result = await run_in_threadpool(
+            put_object, path, data, VIDEO_MIME_BY_EXT[ext]
+        )
+    except Exception:
+        raise HTTPException(status_code=502, detail="Falha no armazenamento. Tente novamente.")
+    doc = {
+        "id": new_id(),
+        "propertyId": property_id,
+        "type": "video",
+        "url": f"/api/media/{result['path']}",
+        "storage_path": result["path"],
+        "originalFilename": filename,
+        "contentType": VIDEO_MIME_BY_EXT[ext],
+        "sizeBytes": result.get("size", len(data)),
+        "altText": "Vídeo do imóvel",
+        "order": 0,
         "is_deleted": False,
         "createdAt": now_iso(),
     }
@@ -295,7 +388,7 @@ async def add_external_media(property_id: str, payload: PropertyMediaCreate):
 
 @router.put("/properties/{property_id}/media/order")
 async def reorder_media(property_id: str, payload: MediaOrderPayload):
-    media = await active_media(property_id)
+    media = await active_images(property_id)
     owned = {m["id"] for m in media}
     if set(payload.orderedIds) - owned:
         raise HTTPException(status_code=400, detail="Mídia não pertence a este imóvel.")
@@ -303,18 +396,18 @@ async def reorder_media(property_id: str, payload: MediaOrderPayload):
         await db.property_media.update_one(
             {"id": media_id, "propertyId": property_id}, {"$set": {"order": index}}
         )
-    return await active_media(property_id)
+    return await active_images(property_id)
 
 
 @router.post("/properties/{property_id}/media/{media_id}/main")
 async def set_main_media(property_id: str, media_id: str):
-    media = await active_media(property_id)
+    media = await active_images(property_id)
     if media_id not in {m["id"] for m in media}:
         raise HTTPException(status_code=404, detail="Mídia não encontrada neste imóvel.")
     ordered = [media_id] + [m["id"] for m in media if m["id"] != media_id]
     for index, mid in enumerate(ordered):
         await db.property_media.update_one({"id": mid}, {"$set": {"order": index}})
-    return await active_media(property_id)
+    return await active_images(property_id)
 
 
 @router.put("/properties/{property_id}/media/{media_id}")

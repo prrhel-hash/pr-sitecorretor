@@ -11,10 +11,11 @@ PROPERTY_PURPOSES = {"buy", "rent", "invest"}
 PROPERTY_TYPES = {
     "casa", "apartamento", "terreno", "comercial", "cobertura", "sitio-chacara", "outros",
 }
-MEDIA_TYPES = {"image"}
+MEDIA_TYPES = {"image", "video"}
 MAX_MEDIA_BYTES = 10 * 1024 * 1024
-ALLOWED_IMAGE_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
-ALLOWED_IMAGE_MIME = {"image/jpeg", "image/png", "image/webp"}
+ALLOWED_IMAGE_EXTENSIONS = {"jpg", "jpeg", "jfif", "jif", "png", "webp"}
+ALLOWED_VIDEO_EXTENSIONS = {"mp4", "webm", "mov"}
+DEFAULT_VIDEO_MAX_MB = 100
 
 
 def new_id() -> str:
@@ -197,6 +198,7 @@ class SiteSettingsUpdate(BaseModel):
     seoTitle: Optional[str] = Field(default=None, max_length=160)
     seoDescription: Optional[str] = Field(default=None, max_length=300)
     requireVideoToPublish: Optional[bool] = None
+    videoMaxSizeMb: Optional[int] = Field(default=None, ge=10, le=500)
 
     @field_validator("whatsapp")
     @classmethod

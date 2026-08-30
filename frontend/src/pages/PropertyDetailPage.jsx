@@ -84,6 +84,8 @@ export default function PropertyDetailPage() {
   );
   const number = settings?.whatsapp || BRAND.whatsappNumber;
   const embed = property?.videoUrl ? toEmbedUrl(property.videoUrl) : null;
+  const uploadedVideo = property?.media?.find((m) => m.type === "video") || null;
+  const galleryMedia = property?.media?.filter((m) => m.type === "image") || [];
 
   if (loading) {
     return (
@@ -138,7 +140,7 @@ export default function PropertyDetailPage() {
 
       <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-8 sm:px-8 lg:grid-cols-3">
         <div className="space-y-10 lg:col-span-2">
-          <Gallery media={p.media || []} title={p.title} />
+          <Gallery media={galleryMedia} title={p.title} />
 
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">Descrição</h2>
@@ -160,10 +162,19 @@ export default function PropertyDetailPage() {
             </div>
           )}
 
-          {p.videoUrl && (
+          {(p.videoUrl || uploadedVideo) && (
             <div data-testid="video-section">
               <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">Vídeo</h2>
-              {playVideo && embed ? (
+              {uploadedVideo && (
+                <video
+                  controls
+                  preload="none"
+                  src={`${ORIGIN}${uploadedVideo.url}`}
+                  className="mt-4 aspect-video w-full bg-navy"
+                  data-testid="video-player"
+                />
+              )}
+              {p.videoUrl && (playVideo && embed ? (
                 <div className="mt-4 aspect-video w-full bg-navy">
                   <iframe
                     src={embed}
@@ -186,7 +197,7 @@ export default function PropertyDetailPage() {
                   </span>
                   <span className="text-xs font-semibold uppercase tracking-[0.18em]">Assistir vídeo do imóvel</span>
                 </button>
-              )}
+              ))}
             </div>
           )}
 
