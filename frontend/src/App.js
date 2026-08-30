@@ -9,6 +9,7 @@ import AdminLogin from "@/pages/admin/AdminLogin";
 import AdminLayout from "@/pages/admin/AdminLayout";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
 import AdminProperties from "@/pages/admin/AdminProperties";
+import PropertyForm from "@/pages/admin/PropertyForm";
 import AdminSettings from "@/pages/admin/AdminSettings";
 
 function SiteShell() {
@@ -70,6 +71,8 @@ function App() {
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />
             <Route path="imoveis" element={<AdminProperties />} />
+            <Route path="imoveis/novo" element={<PropertyForm />} />
+            <Route path="imoveis/:propertyId/editar" element={<PropertyForm />} />
             <Route path="configuracoes" element={<AdminSettings />} />
           </Route>
           <Route path="*" element={<SiteShell />} />

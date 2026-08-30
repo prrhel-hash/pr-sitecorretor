@@ -8,8 +8,13 @@ from pydantic import AnyHttpUrl, BaseModel, Field, field_validator
 
 PROPERTY_STATUSES = {"disponivel", "reservado", "vendido", "alugado", "oculto"}
 PROPERTY_PURPOSES = {"buy", "rent", "invest"}
+PROPERTY_TYPES = {
+    "casa", "apartamento", "terreno", "comercial", "cobertura", "sitio-chacara", "outros",
+}
 MEDIA_TYPES = {"image"}
 MAX_MEDIA_BYTES = 10 * 1024 * 1024
+ALLOWED_IMAGE_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
+ALLOWED_IMAGE_MIME = {"image/jpeg", "image/png", "image/webp"}
 
 
 def new_id() -> str:
@@ -25,10 +30,17 @@ def normalize_slug(value: str) -> str:
     return re.sub(r"[^a-zA-Z0-9]+", "-", text).strip("-").lower()
 
 
+def _https_url(v):
+    if v is not None and v.scheme != "https":
+        raise ValueError("URL deve ser HTTPS.")
+    return v
+
+
 class PropertyCreate(BaseModel):
     title: str = Field(min_length=2, max_length=160)
     slug: Optional[str] = Field(default=None, max_length=180)
-    propertyType: str = Field(min_length=2, max_length=60)
+    internalCode: Optional[str] = Field(default=None, max_length=40)
+    propertyType: str
     purpose: str
     status: str = "disponivel"
     price: Optional[float] = Field(default=None, ge=0)
@@ -45,10 +57,19 @@ class PropertyCreate(BaseModel):
     neighborhood: str = Field(default="", max_length=120)
     city: str = Field(default="", max_length=120)
     state: str = Field(default="MS", max_length=2)
+    exactAddress: Optional[str] = Field(default=None, max_length=200)
     description: str = Field(default="", max_length=5000)
     features: List[str] = Field(default_factory=list)
+    videoUrl: Optional[AnyHttpUrl] = None
     featured: bool = False
     published: bool = False
+
+    @field_validator("propertyType")
+    @classmethod
+    def valid_type(cls, v):
+        if v not in PROPERTY_TYPES:
+            raise ValueError("Tipo de imóvel inválido.")
+        return v
 
     @field_validator("purpose")
     @classmethod
@@ -64,11 +85,17 @@ class PropertyCreate(BaseModel):
             raise ValueError("Status inválido.")
         return v
 
+    @field_validator("videoUrl")
+    @classmethod
+    def video_https(cls, v):
+        return _https_url(v)
+
 
 class PropertyUpdate(BaseModel):
     title: Optional[str] = Field(default=None, min_length=2, max_length=160)
     slug: Optional[str] = Field(default=None, max_length=180)
-    propertyType: Optional[str] = Field(default=None, min_length=2, max_length=60)
+    internalCode: Optional[str] = Field(default=None, max_length=40)
+    propertyType: Optional[str] = None
     purpose: Optional[str] = None
     status: Optional[str] = None
     price: Optional[float] = Field(default=None, ge=0)
@@ -85,10 +112,19 @@ class PropertyUpdate(BaseModel):
     neighborhood: Optional[str] = Field(default=None, max_length=120)
     city: Optional[str] = Field(default=None, max_length=120)
     state: Optional[str] = Field(default=None, max_length=2)
+    exactAddress: Optional[str] = Field(default=None, max_length=200)
     description: Optional[str] = Field(default=None, max_length=5000)
     features: Optional[List[str]] = None
+    videoUrl: Optional[AnyHttpUrl] = None
     featured: Optional[bool] = None
     published: Optional[bool] = None
+
+    @field_validator("propertyType")
+    @classmethod
+    def valid_type(cls, v):
+        if v is not None and v not in PROPERTY_TYPES:
+            raise ValueError("Tipo de imóvel inválido.")
+        return v
 
     @field_validator("purpose")
     @classmethod
@@ -103,6 +139,11 @@ class PropertyUpdate(BaseModel):
         if v is not None and v not in PROPERTY_STATUSES:
             raise ValueError("Status inválido.")
         return v
+
+    @field_validator("videoUrl")
+    @classmethod
+    def video_https(cls, v):
+        return _https_url(v)
 
 
 class PropertyMediaCreate(BaseModel):
@@ -123,9 +164,7 @@ class PropertyMediaCreate(BaseModel):
     @field_validator("url", "thumbnail")
     @classmethod
     def https_only(cls, v):
-        if v is not None and v.scheme != "https":
-            raise ValueError("URL de mídia deve ser HTTPS.")
-        return v
+        return _https_url(v)
 
     @field_validator("sizeBytes")
     @classmethod
@@ -133,6 +172,14 @@ class PropertyMediaCreate(BaseModel):
         if v is not None and v > MAX_MEDIA_BYTES:
             raise ValueError("Arquivo de mídia excede 10 MB.")
         return v
+
+
+class MediaUpdatePayload(BaseModel):
+    altText: Optional[str] = Field(default=None, max_length=200)
+
+
+class MediaOrderPayload(BaseModel):
+    orderedIds: List[str]
 
 
 class SiteSettingsUpdate(BaseModel):
@@ -149,6 +196,7 @@ class SiteSettingsUpdate(BaseModel):
     timezone: Optional[str] = Field(default=None, max_length=60)
     seoTitle: Optional[str] = Field(default=None, max_length=160)
     seoDescription: Optional[str] = Field(default=None, max_length=300)
+    requireVideoToPublish: Optional[bool] = None
 
     @field_validator("whatsapp")
     @classmethod

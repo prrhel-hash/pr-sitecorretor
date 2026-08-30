@@ -20,6 +20,7 @@ from routes_admin import router as admin_router, seed_settings
 from routes_auth import router as auth_router
 from routes_public import router as public_router
 from security import seed_admin
+from storage import init_storage
 
 app = FastAPI()
 
@@ -86,9 +87,15 @@ async def startup():
     await db.properties.create_index("slug", unique=True)
     await db.properties.create_index([("published", 1), ("status", 1)])
     await db.property_media.create_index("propertyId")
+    await db.property_media.create_index("storage_path")
     await db.login_attempts.create_index("identifier")
     await seed_admin()
     await seed_settings()
+    try:
+        init_storage()
+        logger.info("Object storage inicializado")
+    except Exception as exc:
+        logger.error("Falha ao inicializar object storage: %s", exc)
 
 
 @app.on_event("shutdown")
