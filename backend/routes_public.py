@@ -1,10 +1,12 @@
+import math
+import re
 from typing import Optional
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import Response
 
 from database import db
-from models import PROPERTY_PURPOSES
+from models import PROPERTY_PURPOSES, PROPERTY_TYPES
 from storage import get_object
 
 router = APIRouter(tags=["public"])
@@ -46,6 +48,12 @@ PUBLIC_SETTINGS_FIELDS = (
 
 ACTIVE_MEDIA = {"type": "image", "is_deleted": {"$ne": True}}
 
+SORTS = {
+    "recent": [("featured", -1), ("createdAt", -1)],
+    "price_asc": [("price", 1)],
+    "price_desc": [("price", -1)],
+}
+
 
 def public_query() -> dict:
     return {"published": True, "status": {"$ne": "oculto"}}
@@ -78,24 +86,90 @@ async def serve_media(path: str):
 
 
 @router.get("/properties")
-async def list_public_properties(purpose: Optional[str] = None):
+async def list_public_properties(
+    purpose: Optional[str] = None,
+    type: Optional[str] = None,
+    q: Optional[str] = None,
+    city: Optional[str] = None,
+    neighborhood: Optional[str] = None,
+    minPrice: Optional[float] = Query(default=None, ge=0),
+    maxPrice: Optional[float] = Query(default=None, ge=0),
+    bedrooms: Optional[int] = Query(default=None, ge=0),
+    suites: Optional[int] = Query(default=None, ge=0),
+    parkingSpaces: Optional[int] = Query(default=None, ge=0),
+    minArea: Optional[float] = Query(default=None, ge=0),
+    maxArea: Optional[float] = Query(default=None, ge=0),
+    sort: str = "recent",
+    page: int = Query(default=1, ge=1),
+    limit: int = Query(default=12, ge=1, le=48),
+):
+    if sort not in SORTS:
+        raise HTTPException(status_code=422, detail="Ordenação inválida.")
     query = public_query()
+    # Regra pública: somente imóveis com pelo menos uma mídia ativa.
+    media_ids = await db.property_media.distinct("propertyId", ACTIVE_MEDIA)
+    query["id"] = {"$in": media_ids}
+    ands = []
     if purpose:
         if purpose not in PROPERTY_PURPOSES:
             raise HTTPException(status_code=422, detail="Finalidade inválida.")
         query["purpose"] = purpose
-    items = await db.properties.find(query, PUBLIC_FIELDS).sort("createdAt", -1).to_list(200)
+    if type:
+        if type not in PROPERTY_TYPES:
+            raise HTTPException(status_code=422, detail="Tipo de imóvel inválido.")
+        query["propertyType"] = type
+    if q:
+        regex = {"$regex": re.escape(q.strip()), "$options": "i"}
+        ands.append({"$or": [
+            {"title": regex}, {"city": regex}, {"neighborhood": regex}, {"locationSummary": regex},
+        ]})
+    if city:
+        query["city"] = {"$regex": f"^{re.escape(city.strip())}$", "$options": "i"}
+    if neighborhood:
+        query["neighborhood"] = {"$regex": f"^{re.escape(neighborhood.strip())}$", "$options": "i"}
+    price_range = {}
+    if minPrice is not None:
+        price_range["$gte"] = minPrice
+    if maxPrice is not None:
+        price_range["$lte"] = maxPrice
+    if price_range:
+        # 'Preço sob consulta' permanece visível em filtros de preço.
+        ands.append({"$or": [{"price": price_range}, {"priceOnRequest": True}]})
+    if bedrooms is not None:
+        query["bedrooms"] = {"$gte": bedrooms}
+    if suites is not None:
+        query["suites"] = {"$gte": suites}
+    if parkingSpaces is not None:
+        query["parkingSpaces"] = {"$gte": parkingSpaces}
+    if minArea is not None:
+        query.setdefault("area", {})["$gte"] = minArea
+    if maxArea is not None:
+        query.setdefault("area", {})["$lte"] = maxArea
+    if ands:
+        query["$and"] = ands
+    total = await db.properties.count_documents(query)
+    items = (
+        await db.properties.find(query, PUBLIC_FIELDS)
+        .sort(SORTS[sort])
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .to_list(limit)
+    )
     if items:
-        ids = [item["id"] for item in items]
         media = await db.property_media.find(
-            {"propertyId": {"$in": ids}, **ACTIVE_MEDIA}, {"_id": 0}
+            {"propertyId": {"$in": [i["id"] for i in items]}, **ACTIVE_MEDIA}, {"_id": 0}
         ).to_list(1000)
         covers = {}
         for m in sorted(media, key=lambda x: x.get("order", 0)):
             covers.setdefault(m["propertyId"], m["url"])
         for item in items:
             item["coverUrl"] = covers.get(item["id"])
-    return items
+    return {
+        "items": items,
+        "total": total,
+        "page": page,
+        "pages": max(1, math.ceil(total / limit)),
+    }
 
 
 @router.get("/properties/{slug}")

@@ -5,6 +5,8 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import HomePage from "@/pages/HomePage";
 import ComingSoonPage from "@/pages/ComingSoonPage";
+import CatalogPage from "@/pages/CatalogPage";
+import PropertyDetailPage from "@/pages/PropertyDetailPage";
 import AdminLogin from "@/pages/admin/AdminLogin";
 import AdminLayout from "@/pages/admin/AdminLayout";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
@@ -19,15 +21,8 @@ function SiteShell() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route
-            path="/imoveis"
-            element={
-              <ComingSoonPage
-                title="Imóveis"
-                note="Catálogo de imóveis em preparação — próxima etapa do projeto."
-              />
-            }
-          />
+          <Route path="/imoveis" element={<CatalogPage />} />
+          <Route path="/imoveis/:slug" element={<PropertyDetailPage />} />
           <Route
             path="/encontrar-imovel"
             element={

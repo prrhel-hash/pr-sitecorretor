@@ -13,5 +13,5 @@ export const BRAND = {
 export const DEFAULT_WHATSAPP_MESSAGE =
   "Olá, Rogério. Gostaria de conversar sobre imóveis.";
 
-export const whatsappUrl = (message = DEFAULT_WHATSAPP_MESSAGE) =>
-  `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(message)}`;
+export const whatsappUrl = (message = DEFAULT_WHATSAPP_MESSAGE, number = BRAND.whatsappNumber) =>
+  `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
