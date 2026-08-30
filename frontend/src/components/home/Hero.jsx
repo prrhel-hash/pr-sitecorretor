@@ -60,14 +60,14 @@ export const Hero = () => (
             className="aspect-[2/3] w-full object-cover shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]"
           />
           <img
-            src="/assets/logo-quadrada.jpg"
+            src="/assets/logo-quadrada.png"
             alt="Marca Rogério Barcelos — versão 1:1"
             data-testid="hero-logo-square"
-            width="800"
-            height="800"
+            width="700"
+            height="700"
             loading="lazy"
             decoding="async"
-            className="absolute -bottom-8 -left-5 w-24 border border-white/10 shadow-2xl sm:-left-10 sm:w-32"
+            className="absolute -bottom-8 -left-5 w-24 drop-shadow-[0_16px_32px_rgba(0,0,0,0.45)] sm:-left-10 sm:w-32"
           />
         </div>
       </div>

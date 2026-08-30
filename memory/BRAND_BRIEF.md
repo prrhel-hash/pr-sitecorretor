@@ -52,10 +52,10 @@ Quando implementado, centralizar em configuração (ex.: coleção settings ou c
 - brand.whatsapp_url: "https://wa.me/5567982132978"
 
 ## 6. Assets
-Identidade ATUALIZADA (2026-07) — nova logomarca oficial:
-- Logo horizontal (PRINCIPAL — header desktop/mobile, footer, área admin): /app/frontend/public/assets/logo-horizontal.jpg
-- Logo 1:1 (reforço editorial no Hero, junto à foto do topo): /app/frontend/public/assets/logo-quadrada.jpg
-- Ícone da marca (espaços pequenos — favicon): /app/frontend/public/assets/icone-rb.png
+Identidade ATUALIZADA (2026-07) — nova logomarca oficial com FUNDO TRANSPARENTE:
+- Logo horizontal (PRINCIPAL — header desktop/mobile em destaque h-14/h-16, footer, área admin): /app/frontend/public/assets/logo-horizontal.png
+- Logo 1:1 (reforço editorial no Hero, junto à foto do topo): /app/frontend/public/assets/logo-quadrada.png
+- Ícone da marca redondo (espaços pequenos — favicon): /app/frontend/public/assets/icone-rb.png
 - Foto oficial do topo (EXCLUSIVA do Hero): /app/frontend/public/assets/hero-rogerio.jpg
 - Foto anterior (EXCLUSIVA da seção Sobre Rogério): /app/frontend/public/assets/rogerio-barcelos.jpg
 
