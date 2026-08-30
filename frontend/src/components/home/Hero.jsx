@@ -67,7 +67,7 @@ export const Hero = () => (
             height="700"
             loading="lazy"
             decoding="async"
-            className="absolute -bottom-8 -left-5 w-24 drop-shadow-[0_16px_32px_rgba(0,0,0,0.45)] sm:-left-10 sm:w-32"
+            className="absolute -bottom-3 -left-3 w-24 border border-accentsoft/25 bg-navy p-2.5 drop-shadow-[0_16px_32px_rgba(0,0,0,0.45)] sm:w-32"
           />
         </div>
       </div>

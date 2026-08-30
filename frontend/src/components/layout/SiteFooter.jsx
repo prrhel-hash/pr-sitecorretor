@@ -63,9 +63,18 @@ export const SiteFooter = () => (
       </div>
     </div>
     <div className="border-t border-white/10">
-      <p className="mx-auto max-w-6xl px-5 py-6 text-xs text-white/40 sm:px-8" data-testid="footer-copyright">
-        © {new Date().getFullYear()} {BRAND.name} — {BRAND.role} · CRECI {BRAND.creci} · {BRAND.city}-{BRAND.state}
-      </p>
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 sm:px-8">
+        <p className="text-xs text-white/40" data-testid="footer-copyright">
+          © {new Date().getFullYear()} {BRAND.name} — {BRAND.role} · CRECI {BRAND.creci} · {BRAND.city}-{BRAND.state}
+        </p>
+        <Link
+          to="/admin"
+          data-testid="footer-admin-link"
+          className="text-xs font-semibold uppercase tracking-[0.18em] text-white/40 transition-colors duration-300 hover:text-accent"
+        >
+          Área do corretor
+        </Link>
+      </div>
     </div>
   </footer>
 );
